@@ -36,12 +36,14 @@
 % ----- COMANDOS PARA PÓS-TEXTUAIS -----
 \newcommand{\exibirApêndices}{%
     \ifnum\ativarApêndices=1
+        \clearpage
         \input{conteudo/05-pos-tex/02-apendices}
     \fi
 }
 
 \newcommand{\exibirAnexos}{%
     \ifnum\ativarAnexos=1
+        \clearpage
         \input{conteudo/05-pos-tex/01-anexos}
     \fi
 }
@@ -190,7 +192,13 @@
     {0.5em}
     {}
 
-\titlespacing*{\chapter}{0pt}{0pt}{1cm}
+% Controlado por \capituloNovaPagina (infos.tex)
+\ifnum\capituloNovaPagina=0
+    \titleclass{\chapter}{straight} % capítulo segue na mesma página
+    \titlespacing*{\chapter}{0pt}{1cm}{1cm}
+\else
+    \titlespacing*{\chapter}{0pt}{0pt}{1cm}
+\fi
 
 % ============================================================
 % CONFIGURAÇÃO DO CABEÇALHO (NUMERAÇÃO SUPERIOR DIREITA)
